@@ -13,1656 +13,104 @@
     <meta http-equiv="If-Modified-Since" content="0">
     <meta http-equiv="ETag" content="">
     
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            /* Prevent layout shifts */
-            overflow-x: hidden;
-            width: 100%;
-        }
-
-        body {
-            font-family: 'Georgia', 'Times New Roman', serif;
-            background-color: #f5f3f0;
-            color: #4a4a4a;
-            line-height: 1.6;
-            /* Prevent layout shifts during load */
-            overflow-x: hidden;
-            width: 100%;
-            min-width: 320px;
-            position: relative;
-        }
-
-        /* Prevent animations from affecting layout during initial load */
-        body:not(.animations-ready) .photo-section {
-            animation: none !important;
-        }
-
-        body:not(.animations-ready) .photo-section::before,
-        body:not(.animations-ready) .photo-section::after {
-            animation: none !important;
-        }
-
-        body:not(.animations-ready) .floating-particles::before,
-        body:not(.animations-ready) .floating-particles::after {
-            animation: none !important;
-        }
-
-        body:not(.animations-ready) .mirror-frame,
-        body:not(.animations-ready) .mirror-reflection,
-        body:not(.animations-ready) .mirror-shine,
-        body:not(.animations-ready) .mirror-ground-reflection {
-            animation: none !important;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            background-color: #f5f3f0;
-            padding: 20px 0;
-            border-bottom: 1px solid #e8e5e0;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: normal;
-            color: #4a4a4a;
-            text-decoration: none;
-            letter-spacing: 1px;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #4a4a4a;
-            font-size: 16px;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #8b7355;
-        }
-
-        .book-btn {
-            background-color: #8b7355;
-            color: white !important;
-            padding: 12px 24px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-size: 14px;
-            transition: background-color 0.3s ease;
-        }
-
-        .book-btn:hover {
-            background-color: #4a4a4a;
-            color: white !important;
-        }
-
-        /* Photo Section */
-        .photo-section {
-            background: 
-                linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 50%, transparent 100%),
-                linear-gradient(45deg, rgba(255,255,255,0.05) 0%, transparent 30%, rgba(255,255,255,0.02) 70%, transparent 100%),
-                linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.01) 31%, rgba(255,255,255,0.01) 32%, transparent 33%),
-                linear-gradient(-45deg, transparent 30%, rgba(255,255,255,0.01) 31%, rgba(255,255,255,0.01) 32%, transparent 33%),
-                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.015) 1px, transparent 1px),
-                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.015) 1px, transparent 1px),
-                linear-gradient(135deg, #5d4e3f 0%, #3d332a 100%);
-            background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px, 40px 40px, 40px 40px, 100% 100%;
-            background-position: 0 0, 0 0, 0 0, 30px 30px, 0 0, 20px 20px, 0 0;
-            padding: 60px 0 40px 0;
-            width: 100%;
-            position: relative;
-            overflow: hidden;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 4px 20px rgba(0,0,0,0.2);
-            animation: backgroundShimmer 20s ease-in-out infinite;
-        }
-
-        @keyframes backgroundShimmer {
-            0%, 100% {
-                background-position: 0 0, 0 0, 0 0, 30px 30px, 0 0, 20px 20px, 0 0;
-            }
-            50% {
-                background-position: 50px 50px, -30px -30px, 20px 20px, 50px 50px, 10px 10px, 30px 30px, 0 0;
-            }
-        }
-
-        .photo-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -150%;
-            width: 300%;
-            height: 100%;
-            background: 
-                linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 25%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0.15) 75%, transparent 100%),
-                linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.08) 50%, transparent 70%);
-            pointer-events: none;
-            z-index: 1;
-            animation: movingReflection 8s ease-in-out infinite;
-        }
-
-        .photo-section::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -200%;
-            width: 400%;
-            height: 100%;
-            background: 
-                radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.2) 80%, transparent 100%),
-                linear-gradient(-45deg, transparent 20%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.15) 60%, transparent 80%);
-            pointer-events: none;
-            z-index: 0;
-            animation: movingShadow 12s ease-in-out infinite reverse;
-        }
-
-        @keyframes movingReflection {
-            0%, 100% {
-                transform: translateX(0) rotate(0deg);
-                opacity: 0.2;
-            }
-            25% {
-                transform: translateX(30%) rotate(1deg);
-                opacity: 0.4;
-            }
-            50% {
-                transform: translateX(60%) rotate(0deg);
-                opacity: 0.6;
-            }
-            75% {
-                transform: translateX(90%) rotate(-1deg);
-                opacity: 0.4;
-            }
-        }
-
-        @keyframes movingShadow {
-            0%, 100% {
-                transform: translateX(0) translateY(0);
-                opacity: 0.2;
-            }
-            33% {
-                transform: translateX(25%) translateY(-5px);
-                opacity: 0.4;
-            }
-            66% {
-                transform: translateX(50%) translateY(5px);
-                opacity: 0.6;
-            }
-        }
-
-
-
-        .photo-banner-layout {
-            display: grid;
-            grid-template-columns: 400px 1fr;
-            gap: 80px;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        .photo-container {
-            text-align: left;
-            position: relative;
-            z-index: 2;
-        }
-
-        .banner-text-container {
-            text-align: left;
-            position: relative;
-            z-index: 2;
-            padding-right: 40px;
-        }
-
-        .banner-text {
-            font-size: 64px;
-            font-weight: 300;
-            color: white;
-            margin: 0 0 20px 0;
-            line-height: 1.1;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
-            letter-spacing: -1px;
-            animation: textGlow 4s ease-in-out infinite;
-        }
-
-        .banner-subtitle {
-            font-size: 18px;
-            color: rgba(255,255,255,0.9);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-weight: 400;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-            animation: subtitlePulse 6s ease-in-out infinite;
-        }
-
-        @keyframes textGlow {
-            0%, 100% {
-                text-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 30px rgba(255,255,255,0.1);
-            }
-            50% {
-                text-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 40px rgba(255,255,255,0.2);
-            }
-        }
-
-        @keyframes subtitlePulse {
-            0%, 100% {
-                opacity: 0.9;
-                letter-spacing: 3px;
-            }
-            50% {
-                opacity: 1;
-                letter-spacing: 4px;
-            }
-        }
-
-        .mirror-wrapper {
-            display: inline-block;
-            position: relative;
-        }
-
-        .mirror-ground-reflection {
-            position: absolute;
-            bottom: -70px;
-            left: 50%;
-            transform: translateX(-50%) scaleY(-0.6);
-            width: 374px;
-            height: 374px;
-            border-radius: 50%;
-            background: 
-                radial-gradient(ellipse at center top, rgba(139,115,85,0.2) 0%, rgba(139,115,85,0.1) 30%, transparent 70%),
-                linear-gradient(180deg, rgba(255,255,255,0.05) 0%, transparent 50%);
-            opacity: 0.3;
-            filter: blur(2px);
-            pointer-events: none;
-            animation: groundReflectionPulse 8s ease-in-out infinite;
-        }
-
-        @keyframes groundReflectionPulse {
-            0%, 100% {
-                opacity: 0.3;
-                transform: translateX(-50%) scaleY(-0.6) scale(1);
-            }
-            50% {
-                opacity: 0.5;
-                transform: translateX(-50%) scaleY(-0.7) scale(1.02);
-            }
-        }
-
-        .mirror-frame {
-            position: relative;
-            display: inline-block;
-            border-radius: 50%;
-            padding: 12px;
-            background: 
-                radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 30%, transparent 50%),
-                linear-gradient(135deg, #6d5a42 0%, #3d332a 50%, #2a2118 100%);
-            box-shadow: 
-                0 0 0 4px rgba(255,255,255,0.05),
-                0 0 0 8px rgba(139,115,85,0.3),
-                0 20px 60px rgba(0,0,0,0.4),
-                inset 0 2px 4px rgba(255,255,255,0.1),
-                inset 0 -2px 4px rgba(0,0,0,0.3);
-            animation: mirrorGlow 6s ease-in-out infinite;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .mirror-frame:hover {
-            transform: scale(1.05);
-            box-shadow: 
-                0 0 0 6px rgba(255,255,255,0.08),
-                0 0 0 12px rgba(139,115,85,0.4),
-                0 30px 80px rgba(0,0,0,0.5),
-                inset 0 3px 6px rgba(255,255,255,0.15),
-                inset 0 -3px 6px rgba(0,0,0,0.4);
-        }
-
-        .mirror-frame:hover .mirror-reflection {
-            animation-duration: 4s;
-        }
-
-        .mirror-frame:hover .mirror-shine {
-            animation-duration: 5s;
-        }
-
-        .mirror-frame img {
-            position: relative;
-            z-index: 2;
-            border: 3px solid rgba(255,255,255,0.2);
-            box-shadow: 
-                0 0 30px rgba(0,0,0,0.3),
-                inset 0 0 0 2px rgba(255,255,255,0.1);
-        }
-
-        .mirror-reflection {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            right: 12px;
-            bottom: 12px;
-            border-radius: 50%;
-            background: 
-                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.08) 20%, rgba(255,255,255,0.03) 40%, transparent 60%),
-                linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 30%, rgba(255,255,255,0.05) 70%, transparent 100%);
-            pointer-events: none;
-            z-index: 3;
-            animation: reflectionMove 8s ease-in-out infinite;
-        }
-
-        .mirror-shine {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 40%, transparent 70%);
-            pointer-events: none;
-            z-index: 4;
-            animation: shineMove 10s ease-in-out infinite;
-            filter: blur(1px);
-        }
-
-        @keyframes mirrorGlow {
-            0%, 100% {
-                box-shadow: 
-                    0 0 0 4px rgba(255,255,255,0.05),
-                    0 0 0 8px rgba(139,115,85,0.3),
-                    0 20px 60px rgba(0,0,0,0.4),
-                    inset 0 2px 4px rgba(255,255,255,0.1),
-                    inset 0 -2px 4px rgba(0,0,0,0.3);
-            }
-            50% {
-                box-shadow: 
-                    0 0 0 4px rgba(255,255,255,0.08),
-                    0 0 0 8px rgba(139,115,85,0.4),
-                    0 25px 80px rgba(0,0,0,0.5),
-                    inset 0 3px 6px rgba(255,255,255,0.15),
-                    inset 0 -3px 6px rgba(0,0,0,0.4);
-            }
-        }
-
-        @keyframes reflectionMove {
-            0%, 100% {
-                transform: translateX(0) translateY(0) rotate(0deg);
-                opacity: 0.7;
-            }
-            25% {
-                transform: translateX(10px) translateY(-5px) rotate(2deg);
-                opacity: 1;
-            }
-            50% {
-                transform: translateX(5px) translateY(10px) rotate(-1deg);
-                opacity: 0.8;
-            }
-            75% {
-                transform: translateX(-5px) translateY(-10px) rotate(1deg);
-                opacity: 0.9;
-            }
-        }
-
-        @keyframes shineMove {
-            0%, 100% {
-                transform: translateX(0) translateY(0) scale(1);
-                opacity: 0.6;
-            }
-            25% {
-                transform: translateX(20px) translateY(10px) scale(1.1);
-                opacity: 0.8;
-            }
-            50% {
-                transform: translateX(40px) translateY(30px) scale(0.9);
-                opacity: 1;
-            }
-            75% {
-                transform: translateX(10px) translateY(50px) scale(1.05);
-                opacity: 0.7;
-            }
-        }
-
-        /* Floating light particles */
-        .photo-section {
-            position: relative;
-        }
-
-        .photo-section:hover::before {
-            animation-duration: 4s;
-        }
-
-        .photo-section:hover::after {
-            animation-duration: 6s;
-        }
-
-        /* Add subtle floating particles */
-        .floating-particles {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .floating-particles::before,
-        .floating-particles::after {
-            content: '';
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: rgba(255,255,255,0.3);
-            border-radius: 50%;
-            animation: floatParticles 15s linear infinite;
-        }
-
-        .floating-particles::before {
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .floating-particles::after {
-            top: 60%;
-            left: 80%;
-            animation-delay: 7s;
-        }
-
-        @keyframes floatParticles {
-            0% {
-                transform: translateY(0) translateX(0) scale(0);
-                opacity: 0;
-            }
-            10% {
-                transform: translateY(-20px) translateX(10px) scale(1);
-                opacity: 1;
-            }
-            50% {
-                transform: translateY(-100px) translateX(-30px) scale(0.8);
-                opacity: 0.7;
-            }
-            90% {
-                transform: translateY(-200px) translateX(50px) scale(0.5);
-                opacity: 0.3;
-            }
-            100% {
-                transform: translateY(-300px) translateX(-20px) scale(0);
-                opacity: 0;
-            }
-        }
-
-        /* Hero Section */
-        .hero {
-            background-color: #f5f3f0;
-            padding: 0 0 80px 0;
-            min-height: 70vh;
-            display: flex;
-            align-items: center;
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .hero-content-single {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .hero-text-centered {
-            text-align: center;
-        }
-
-        .hero-text-centered h1 {
-            font-size: 48px;
-            font-weight: normal;
-            margin-bottom: 20px;
-            color: #4a4a4a;
-            line-height: 1.2;
-        }
-
-        .hero-text-centered p {
-            font-size: 18px;
-            color: #6b6b6b;
-            margin-bottom: 30px;
-            line-height: 1.7;
-        }
-
-        .hero-text h1 {
-            font-size: 48px;
-            font-weight: normal;
-            margin-bottom: 20px;
-            color: #4a4a4a;
-            line-height: 1.2;
-        }
-
-        .hero-text p {
-            font-size: 18px;
-            color: #6b6b6b;
-            margin-bottom: 30px;
-            line-height: 1.7;
-        }
-
-        .cta-button {
-            background-color: #8b7355;
-            color: white;
-            padding: 15px 35px;
-            border: none;
-            border-radius: 30px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        .cta-button:hover {
-            background-color: #4a4a4a;
-        }
-
-        .hero-image {
-            background-color: #e8e5e0;
-            height: 400px;
-            border-radius: 8px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .workspace-items {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .workspace-item {
-            background-color: #d4d0c8;
-            padding: 20px;
-            border-radius: 4px;
-            width: 80px;
-            height: 20px;
-            opacity: 0.7;
-        }
-
-        .workspace-item:nth-child(2) {
-            background-color: #c9c4b8;
-            width: 100px;
-        }
-
-        .workspace-item:nth-child(3) {
-            background-color: #b8b3a7;
-            width: 60px;
-        }
-
-        /* Career Summary Section */
-        .career-summary {
-            padding: 80px 0;
-            background-color: #fafafa;
-        }
-
-        .career-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 60px;
-            align-items: start;
-        }
-
-        .career-intro h2 {
-            font-size: 36px;
-            font-weight: normal;
-            margin-bottom: 20px;
-            color: #4a4a4a;
-        }
-
-        .career-intro p {
-            font-size: 18px;
-            color: #6b6b6b;
-            line-height: 1.7;
-            margin-bottom: 30px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 20px;
-            background-color: white;
-            border-radius: 8px;
-        }
-
-        .stat-number {
-            font-size: 32px;
-            font-weight: bold;
-            color: #8b7355;
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 14px;
-            color: #6b6b6b;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .experience-timeline {
-            position: relative;
-        }
-
-        .timeline-item {
-            padding: 30px 0;
-            border-left: 2px solid #e8e5e0;
-            padding-left: 40px;
-            position: relative;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -8px;
-            top: 40px;
-            width: 14px;
-            height: 14px;
-            background-color: #8b7355;
-            border-radius: 50%;
-        }
-
-        .timeline-item:last-child {
-            border-left: none;
-        }
-
-        .job-title {
-            font-size: 20px;
-            font-weight: normal;
-            color: #4a4a4a;
-            margin-bottom: 5px;
-        }
-
-        .company {
-            font-size: 16px;
-            color: #8b7355;
-            margin-bottom: 5px;
-        }
-
-        .duration {
-            font-size: 14px;
-            color: #6b6b6b;
-            margin-bottom: 15px;
-        }
-
-        .job-description {
-            color: #6b6b6b;
-            line-height: 1.6;
-        }
-
-        /* Services Section */
-        .services {
-            padding: 80px 0;
-            background-color: #fefefe;
-        }
-
-        .services h2 {
-            text-align: center;
-            font-size: 36px;
-            font-weight: normal;
-            margin-bottom: 50px;
-            color: #4a4a4a;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-
-        .service-card {
-            text-align: center;
-            padding: 40px 20px;
-            border-radius: 8px;
-            background-color: #fafafa;
-            transition: transform 0.3s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .service-card h3 {
-            font-size: 24px;
-            font-weight: normal;
-            margin-bottom: 15px;
-            color: #4a4a4a;
-        }
-
-        .service-card p {
-            color: #6b6b6b;
-            line-height: 1.6;
-        }
-
-        #podcasts { background: #f0f4f6; scroll-margin-top: 80px; }
-        #podcasts .publications-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); }
-        #podcasts .publication-card { display: flex; flex-direction: column; align-items: flex-start; }
-        .listen-links {
-            margin-top: auto;
-            width: 100%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-            border-top: 1px solid #e2e7ea;
-            padding-top: 10px;
-            gap: 4px 10px;
-        }
-        .listen-links a {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-height: 44px;
-            font-size: 14px;
-            color: #354752;
-            text-decoration: none;
-        }
-        .listen-links small { display: block; color: #596974; line-height: 1.2; }
-        .listen-links a:hover span, .listen-links a:focus-visible span { text-decoration: underline; }
-        @media (max-width: 480px) {
-            .listen-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .listen-links a { font-size: 13px; gap: 5px; }
-            .listen-links svg, .listen-links img { flex-shrink: 0; }
-        }
-        @media (min-width: 769px) and (max-width: 1150px) {
-            .nav-links { gap: 1.5vw; }
-        }
-
-        /* Publications Section */
-        .publications {
-            padding: 80px 0;
-            background-color: #f8f8f8;
-        }
-
-        .publications h2 {
-            text-align: center;
-            font-size: 36px;
-            font-weight: normal;
-            margin-bottom: 20px;
-            color: #4a4a4a;
-        }
-
-        .publications-intro {
-            text-align: center;
-            font-size: 18px;
-            color: #6b6b6b;
-            margin-bottom: 50px;
-            line-height: 1.6;
-        }
-
-        .publications-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 30px;
-        }
-
-        .publication-card {
-            background-color: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border-left: 4px solid #8b7355;
-        }
-
-        .publication-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .publication-type {
-            display: inline-block;
-            background-color: #8b7355;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: normal;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 15px;
-        }
-
-        .publication-card h3 {
-            font-size: 20px;
-            font-weight: normal;
-            margin-bottom: 15px;
-            color: #4a4a4a;
-            line-height: 1.3;
-        }
-
-        .publication-link {
-            color: #4a4a4a;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .publication-link:hover {
-            color: #8b7355;
-            text-decoration: underline;
-        }
-
-        /* Back to Top Links */
-        .back-to-top {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 10px 20px;
-            background-color: #f5f3f0;
-            color: #8b7355;
-            text-decoration: none;
-            border-radius: 20px;
-            font-size: 14px;
-            border: 1px solid #e8e5e0;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        .back-to-top:hover {
-            background-color: #8b7355;
-            color: white;
-            border-color: #8b7355;
-        }
-
-        .back-to-top::before {
-            content: "↑ ";
-            margin-right: 5px;
-        }
-
-        /* Right Side Navigation Panel */
-        .nav-toggle {
-            position: fixed;
-            right: 20px;
-            top: 20px;
-            z-index: 1001;
-            background-color: #8b7355;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            font-size: 20px;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            transition: all 0.3s ease;
-            opacity: 1;
-            transform: translateZ(0) translateY(0);
-            /* Ensure stable positioning from start */
-            -webkit-transform: translateZ(0);
-            transform: translateZ(0) translateY(0);
-            will-change: transform;
-            backface-visibility: hidden;
-            /* Account for potential scrollbar */
-            right: calc(20px + env(scrollbar-width, 0px));
-        }
-
-        /* Fallback for browsers without scrollbar-width support */
-        @supports not (width: env(scrollbar-width)) {
-            .nav-toggle {
-                right: 20px;
-            }
-        }
-
-        /* Ensure consistent positioning regardless of content */
-        @media screen and (min-width: 769px) {
-            .nav-toggle {
-                right: max(20px, calc(100vw - 100% + 20px));
-            }
-        }
-
-        .nav-toggle.hide-on-scroll {
-            opacity: 0;
-            transform: translateZ(0) translateY(-20px);
-            pointer-events: none;
-        }
-
-        .nav-toggle.show-on-scroll {
-            opacity: 1;
-            transform: translateZ(0) translateY(0);
-            pointer-events: auto;
-        }
-
-        .nav-toggle:hover {
-            background-color: #4a4a4a;
-            transform: scale(1.1);
-        }
-
-        .nav-toggle.active {
-            right: 270px;
-            top: 20px;
-            background-color: #4a4a4a;
-        }
-
-        .side-nav {
-            position: fixed;
-            top: 0;
-            right: -300px;
-            width: 300px;
-            height: 100vh;
-            background-color: #f5f3f0;
-            border-left: 1px solid #e8e5e0;
-            z-index: 1000;
-            transition: right 0.3s ease;
-            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
-            overflow-y: auto;
-        }
-
-        .side-nav.active {
-            right: 0;
-        }
-
-        .side-nav-header {
-            padding: 30px 20px 20px 20px;
-            border-bottom: 1px solid #e8e5e0;
-            background-color: #8b7355;
-            color: white;
-        }
-
-        .side-nav-header h3 {
-            font-size: 18px;
-            font-weight: normal;
-            margin: 0;
-            letter-spacing: 1px;
-        }
-
-        .side-nav-content {
-            padding: 30px 0;
-        }
-
-        .side-nav-section {
-            margin-bottom: 25px;
-        }
-
-        .side-nav-section h4 {
-            padding: 0 20px 10px 20px;
-            font-size: 12px;
-            text-transform: uppercase;
-            color: #8b7355;
-            letter-spacing: 1px;
-            font-weight: normal;
-            margin: 0;
-        }
-
-        .side-nav-links {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .side-nav-links li {
-            margin: 0;
-        }
-
-        .side-nav-links a {
-            display: block;
-            padding: 12px 20px;
-            color: #4a4a4a;
-            text-decoration: none;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            border-left: 3px solid transparent;
-        }
-
-        .side-nav-links a:hover {
-            background-color: #e8e5e0;
-            border-left-color: #8b7355;
-            color: #8b7355;
-        }
-
-        .side-nav-links a.active {
-            background-color: #8b7355;
-            color: white;
-            border-left-color: #4a4a4a;
-        }
-
-        .nav-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.3);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .nav-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* Quick Actions */
-        .quick-actions {
-            padding: 20px;
-            border-top: 1px solid #e8e5e0;
-            background-color: #fafafa;
-        }
-
-        .quick-actions h4 {
-            font-size: 12px;
-            text-transform: uppercase;
-            color: #8b7355;
-            letter-spacing: 1px;
-            margin-bottom: 15px;
-            font-weight: normal;
-        }
-
-        .action-btn {
-            display: block;
-            width: 100%;
-            padding: 10px 15px;
-            margin-bottom: 10px;
-            background-color: #8b7355;
-            color: white;
-            text-decoration: none;
-            border-radius: 20px;
-            text-align: center;
-            font-size: 14px;
-            transition: background-color 0.3s ease;
-        }
-
-        .action-btn:hover {
-            background-color: #4a4a4a;
-            color: white;
-        }
-
-        .action-btn:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Scroll Animations */
-        .scroll-animate {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .scroll-animate.animate {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .scroll-animate-slide-left {
-            opacity: 0;
-            transform: translateX(-50px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .scroll-animate-slide-left.animate {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .scroll-animate-slide-right {
-            opacity: 0;
-            transform: translateX(50px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .scroll-animate-slide-right.animate {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        .scroll-animate-scale {
-            opacity: 0;
-            transform: scale(0.9);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .scroll-animate-scale.animate {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* Header scroll effect */
-        header {
-            transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
-        }
-
-        header.scrolled {
-            background-color: rgba(245, 243, 240, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Parallax effect for hero image */
-        .hero-image {
-            transition: transform 0.1s ease-out;
-            overflow: hidden;
-        }
-
-        .hero {
-            overflow: hidden;
-        }
-
-        /* Video cards stagger animation */
-        .video-card {
-            transition: transform 0.6s ease, opacity 0.6s ease;
-        }
-
-        .video-card:nth-child(1) { transition-delay: 0.1s; }
-        .video-card:nth-child(2) { transition-delay: 0.2s; }
-        .video-card:nth-child(3) { transition-delay: 0.3s; }
-        .video-card:nth-child(4) { transition-delay: 0.4s; }
-
-        /* Publication cards stagger animation */
-        .publication-card {
-            transition: transform 0.6s ease, opacity 0.6s ease;
-        }
-
-        .publication-card:nth-child(1) { transition-delay: 0.1s; }
-        .publication-card:nth-child(2) { transition-delay: 0.2s; }
-        .publication-card:nth-child(3) { transition-delay: 0.3s; }
-        .publication-card:nth-child(4) { transition-delay: 0.4s; }
-        .publication-card:nth-child(5) { transition-delay: 0.5s; }
-
-        /* Service cards stagger animation */
-        .service-card {
-            transition: transform 0.6s ease, opacity 0.6s ease;
-        }
-
-        .service-card:nth-child(1) { transition-delay: 0.1s; }
-        .service-card:nth-child(2) { transition-delay: 0.2s; }
-        .service-card:nth-child(3) { transition-delay: 0.3s; }
-        .service-card:nth-child(4) { transition-delay: 0.4s; }
-        .service-card:nth-child(5) { transition-delay: 0.5s; }
-        .service-card:nth-child(6) { transition-delay: 0.6s; }
-        .service-card:nth-child(7) { transition-delay: 0.7s; }
-        .service-card:nth-child(8) { transition-delay: 0.8s; }
-        .service-card:nth-child(9) { transition-delay: 0.9s; }
-
-        .publication-authors {
-            font-size: 14px;
-            color: #8b7355;
-            margin-bottom: 8px;
-            font-weight: normal;
-        }
-
-        .publication-venue {
-            font-size: 14px;
-            color: #6b6b6b;
-            margin-bottom: 5px;
-            font-style: italic;
-        }
-
-        .publication-year {
-            font-size: 14px;
-            color: #8b7355;
-            margin-bottom: 15px;
-            font-weight: bold;
-        }
-
-        .publication-description {
-            color: #6b6b6b;
-            line-height: 1.6;
-            font-size: 15px;
-        }
-
-        .add-publication {
-            background-color: #f5f3f0;
-            border: 2px dashed #c9c4b8;
-            border-left: 4px solid #c9c4b8;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-        }
-
-        .add-publication:hover {
-            background-color: #e8e5e0;
-            border-color: #8b7355;
-            border-left-color: #8b7355;
-        }
-
-        .add-icon {
-            font-size: 48px;
-            color: #8b7355;
-            margin-bottom: 15px;
-        }
-
-        .add-publication h3 {
-            color: #8b7355;
-            margin-bottom: 10px;
-        }
-
-        .add-publication p {
-            color: #6b6b6b;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        /* Videos Section */
-        .videos {
-            padding: 80px 0;
-            background-color: #f5f3f0;
-        }
-
-        .videos h2 {
-            text-align: center;
-            font-size: 36px;
-            font-weight: normal;
-            margin-bottom: 20px;
-            color: #4a4a4a;
-        }
-
-        .videos-intro {
-            text-align: center;
-            font-size: 18px;
-            color: #6b6b6b;
-            margin-bottom: 50px;
-            line-height: 1.6;
-        }
-
-        .videos-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            margin-bottom: 50px;
-        }
-
-        .video-card {
-            background-color: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .video-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .video-embed {
-            position: relative;
-            width: 100%;
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .video-embed iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .video-card h3 {
-            font-size: 20px;
-            font-weight: normal;
-            margin: 20px 20px 10px 20px;
-            color: #4a4a4a;
-            line-height: 1.3;
-        }
-
-        .video-card p {
-            color: #6b6b6b;
-            line-height: 1.6;
-            margin: 0 20px 20px 20px;
-            font-size: 14px;
-        }
-
-        .channel-link {
-            text-align: center;
-        }
-
-        .channel-btn {
-            display: inline-block;
-            background-color: #8b7355;
-            color: white;
-            padding: 15px 30px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 16px;
-            transition: background-color 0.3s ease;
-        }
-
-        .channel-btn:hover {
-            background-color: #4a4a4a;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #4a4a4a;
-            color: white;
-            padding: 40px 0;
-            text-align: center;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-bottom: 30px;
-        }
-
-        .footer-section h4 {
-            font-size: 18px;
-            font-weight: normal;
-            margin-bottom: 15px;
-        }
-
-        .footer-section p,
-        .footer-section a {
-            color: #cccccc;
-            text-decoration: none;
-            line-height: 1.6;
-        }
-
-        .footer-section a:hover {
-            color: white;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid #666;
-            padding-top: 20px;
-            color: #cccccc;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .photo-banner-layout {
-                grid-template-columns: 1fr;
-                gap: 30px;
-                text-align: center;
-                max-width: 90%;
-            }
-
-            .photo-container {
-                text-align: center;
-                order: 1;
-            }
-
-            .banner-text-container {
-                text-align: center;
-                order: 2;
-                padding-right: 0;
-            }
-
-            .banner-text {
-                font-size: 42px;
-                margin-bottom: 15px;
-            }
-
-            .banner-subtitle {
-                font-size: 16px;
-                letter-spacing: 2px;
-            }
-
-            .mirror-frame {
-                padding: 8px !important;
-            }
-
-            .mirror-frame img {
-                width: 280px !important;
-                height: 280px !important;
-            }
-
-            .mirror-shine {
-                width: 60px !important;
-                height: 60px !important;
-                top: 15px !important;
-                left: 15px !important;
-            }
-
-            .mirror-ground-reflection {
-                width: 296px !important;
-                height: 296px !important;
-                bottom: -50px !important;
-            }
-
-            .hero-text-centered h1 {
-                font-size: 36px;
-                margin-top: 60px;
-            }
-
-            .hero-text-centered p {
-                font-size: 16px;
-            }
-
-            .photo-section {
-                padding: 40px 0 50px 0;
-            }
-
-            .career-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 15px;
-            }
-
-            .stat-item {
-                padding: 15px;
-            }
-
-            .stat-number {
-                font-size: 24px;
-            }
-
-            .timeline-item {
-                padding-left: 30px;
-            }
-
-            .hero-content-single {
-                max-width: 90%;
-                text-align: center;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .videos-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .video-embed {
-                height: 180px;
-            }
-
-            .video-card h3 {
-                font-size: 18px;
-                margin: 15px 15px 8px 15px;
-            }
-
-            .video-card p {
-                margin: 0 15px 15px 15px;
-                font-size: 13px;
-            }
-
-            .channel-btn {
-                padding: 12px 24px;
-                font-size: 14px;
-            }
-
-            .publications-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .publication-card {
-                padding: 20px;
-            }
-
-            .publication-card h3 {
-                font-size: 18px;
-                margin-bottom: 12px;
-            }
-
-            .publication-authors,
-            .publication-venue,
-            .publication-year {
-                font-size: 13px;
-            }
-
-            .publication-description {
-                font-size: 14px;
-            }
-
-            .add-icon {
-                font-size: 36px;
-            }
-
-            .add-publication h3 {
-                font-size: 16px;
-            }
-
-            .add-publication p {
-                font-size: 13px;
-            }
-
-            .back-to-top {
-                padding: 8px 16px;
-                font-size: 13px;
-                margin-top: 20px;
-            }
-
-            .nav-toggle {
-                width: 45px;
-                height: 45px;
-                font-size: 18px;
-                right: 15px !important;
-                top: 15px;
-                transition: all 0.3s ease;
-                /* Force proper positioning on mobile from start */
-                position: fixed !important;
-                z-index: 1001 !important;
-                -webkit-transform: translateZ(0) translateY(0);
-                transform: translateZ(0) translateY(0);
-                backface-visibility: hidden;
-                /* Prevent layout shifts */
-                min-width: 45px;
-                min-height: 45px;
-                box-sizing: border-box;
-            }
-            
-            /* Override with responsive positioning after layout is stable */
-            body.animations-ready .nav-toggle {
-                right: max(15px, calc(100vw - 100% + 15px)) !important;
-            }
-
-            .nav-toggle.active {
-                right: 250px;
-                top: 15px;
-            }
-            
-            .nav-toggle.hide-on-scroll {
-                opacity: 0;
-                transform: translateZ(0) translateY(-15px);
-                pointer-events: none;
-            }
-
-            .nav-toggle.show-on-scroll {
-                opacity: 1;
-                transform: translateZ(0) translateY(0);
-                pointer-events: auto;
-            }
-
-            .side-nav {
-                width: 250px;
-                right: -250px;
-            }
-
-            .side-nav-header {
-                padding: 20px 15px 15px 15px;
-            }
-
-            .side-nav-header h3 {
-                font-size: 16px;
-            }
-
-            .side-nav-content {
-                padding: 20px 0;
-            }
-
-            .side-nav-section {
-                margin-bottom: 20px;
-            }
-
-            .side-nav-links a {
-                padding: 10px 15px;
-                font-size: 15px;
-            }
-
-            .quick-actions {
-                padding: 15px;
-            }
-
-            .action-btn {
-                padding: 8px 12px;
-                font-size: 13px;
-            }
-        }
-
-        /* Ensure nav-toggle is positioned correctly from the very start */
-        .nav-toggle {
-            /* Force immediate correct positioning */
-            right: 20px !important;
-        }
-
-        /* Override with responsive positioning after layout is stable */
-        body.animations-ready .nav-toggle {
-            right: max(20px, calc(100vw - 100% + 20px));
-        }
-
-        /* Right Side Navigation Panel */
-    </style>
+    <style>:root{color-scheme:light;--paper:#F8F5F1;--white:#fff;--ink:#33252A;--muted:#74666A;--accent:#782D46;--soft:#F2E2E7;--rule:#E1D5D8;--footer:#33252A;--footer-text:#F8F5F1;--on-accent:#fff;--focus:#782D46;--em:#E4A0B5;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+:root[data-theme="dark"],#about{color-scheme:dark;--paper:#21191D;--white:#302429;--ink:#F8F5F1;--muted:#D4C0C8;--accent:#E4A0B5;--soft:#51303F;--rule:#5A454E;--footer:#171116;--footer-text:#F8F5F1;--on-accent:#33252A;--focus:#E4A0B5;--em:#E4A0B5}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:76px}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans)}
+.container{width:min(1200px,90%);margin:auto}
+a{text-decoration:none;color:inherit}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+header{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--rule);z-index:5}
+nav,.nav-links,.actions,.footer-content{display:flex;align-items:center;gap:24px}
+nav{height:76px;font-size:14px;font-weight:550}
+.logo{font:bold 30px var(--serif);letter-spacing:-1.6px;margin-right:auto}
+.logo:after{content:'.';color:var(--accent)}
+.nav-links{list-style:none;padding:0}
+button{border:1px solid var(--rule);color:inherit;background:none;border-radius:50%;width:44px;height:44px;font-size:21px;cursor:pointer}
+#menu{display:none}
+section,footer{padding:76px 0}
+#about .container,.career-content{display:grid;grid-template-columns:1.1fr .9fr;gap:6%;align-items:center}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:54% center}
+.kicker,.publication-type,.duration{font-size:11px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3,.job-title,.stat-number{font:400 clamp(38px,4vw,60px)/1.08 var(--serif);letter-spacing:-.04em}
+h1{font-size:clamp(48px,5.65vw,88px);letter-spacing:-.055em;line-height:1.01;margin:20px 0 26px}
+h1 em,.company,.stat-number,.publication-link,.actions{color:var(--accent)}
+h1 em{display:block}
+p,.stat-label{color:var(--muted)}
+#about p,.career-intro p,.publications-intro,.videos-intro{max-width:55ch;font-size:17px;line-height:1.75}
+.actions{margin-top:30px;font-size:14px;font-weight:650}
+.actions a:first-child{padding:13px 21px;background:var(--accent);color:var(--on-accent);border-radius:5px}
+h2{margin-bottom:18px}
+h3,.job-title{font-size:clamp(25px,2vw,32px);letter-spacing:-.025em;margin:12px 0}
+#videos,#experiments{background:var(--soft)}
+#publications,#skills{background:var(--white)}
+.videos-grid,.publications-grid,.services-grid,.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px;margin-top:38px}
+.video-card:first-child{grid-column:1/-1}
+.video-embed iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:var(--ink)}
+.publication-card,.service-card,.timeline-item,.stat-item{border-top:1px solid var(--rule);padding-top:22px;overflow-wrap:anywhere}
+.publication-card p,.timeline-item{margin-bottom:20px}
+#podcasts,footer{background:var(--footer);color:var(--footer-text)}
+#podcasts p,footer p{color:#e6dadd}
+#podcasts .publication-type,#podcasts small,#podcasts .back-to-top{color:#efadc2}
+#podcasts article{display:flex;flex-direction:column;border-color:#765963}
+.listen-links{display:grid;grid-template-columns:1fr 1fr;margin-top:auto}
+.listen-links a{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
+.listen-links small{display:block}
+.back-to-top{display:inline-block;margin-top:38px;font-size:13px;color:var(--accent)}
+.career-content{align-items:start}
+.stat-number{display:block;font-size:40px}
+.services-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+footer .container{display:flex;align-items:center;justify-content:space-between}
+@media(max-width:1050px){
+#menu{display:block}
+nav{gap:10px}
+.nav-links{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:16px 5%;border-bottom:1px solid var(--rule)}
+.nav-links.open{display:grid;gap:0}
+.nav-links a{display:block;padding:10px}
+}
+@media(max-width:800px){
+section,footer{padding:44px 0}
+#about .container,.career-content,.videos-grid,.publications-grid,.services-grid{grid-template-columns:100%;gap:32px}
+nav{height:66px}
+.logo{font-size:25px}
+.portrait{aspect-ratio:1.15;object-position:50% 26%}
+footer .container{flex-direction:column;gap:22px;text-align:center}
+#about p{font-size:16px}
+.actions{gap:16px;flex-wrap:wrap}
+.listen-links a{font-size:13px}
+}
+
+h2,footer h4{display:flex;align-items:center;gap:.35em}
+.title-icon{flex:none;width:.76em;height:.76em;color:var(--accent)}
+#podcasts .title-icon,footer .title-icon{color:#efadc2}
+footer .title-icon{width:1.2em;height:1.2em}
+@media(max-width:520px){h2{font-size:clamp(29px,8vw,38px);align-items:flex-start}.title-icon{margin-top:.16em}}
+
+#about{background:var(--paper);color:var(--ink);position:relative;isolation:isolate;overflow:hidden}
+#about .portrait{width:85%;max-width:424px;justify-self:center}
+.orbits{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--accent);opacity:.17;
+mask-image:radial-gradient(ellipse 45% 60% at 26% 50%,rgba(0,0,0,.16) 25%,black 100%)}
+.orbits g{animation:drift 28s ease-in-out infinite alternate;transform-origin:center}
+@keyframes drift{from{transform:translate(-3%,-2%) rotate(-2deg)}to{transform:translate(3%,2%) rotate(2deg)}}
+@media(max-width:800px){
+ #about .portrait{width:88%;max-width:340px}
+ .orbits{mask-image:radial-gradient(ellipse 75% 45% at 50% 32%,rgba(0,0,0,.15) 28%,black 100%)}
+ .orbits path:nth-child(even){display:none}
+}
+@media(prefers-reduced-motion:reduce){.orbits g{animation:none}}
+
+#about{padding-bottom:0}
+#about .container>div:first-child{padding-bottom:60px}
+#about .portrait{align-self:end;filter:brightness(1.1);object-position:54% bottom;mask:url(naveen-cutout.png) 54% bottom/cover no-repeat}
+@media(max-width:800px){#about .container>div:first-child{padding-bottom:0}#about .portrait{aspect-ratio:1}}
+</style>
 </head>
 <body id="top">
     <header>
         <nav class="container">
             <a href="#" class="logo">Naveen Thomas</a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#videos">Videos</a></li>
                 <li><a href="#podcasts">Podcasts</a></li>
@@ -1672,49 +120,73 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact" class="book-btn">Get in touch</a></li>
             </ul>
-        </nav>
+        <button id="theme" aria-label="Dark mode" aria-pressed="false">☾</button><button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false">☰</button></nav>
     </header>
 
     <main>
-        <section class="photo-section">
-            <div class="floating-particles"></div>
+        <section id="about">
+<svg class="orbits" viewBox="0 0 1440 700" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".85" aria-hidden="true"><g>
+<path vector-effect="non-scaling-stroke" d="M-300 -280 C100 -420 220 330 660 60 S1150 -370 1740 220"/>
+<path vector-effect="non-scaling-stroke" d="M-300 -254.50980392156862 C100 -386.6666666666667 220 339.2156862745098 660 70 S1150 -340.3921568627451 1740 230.58823529411765"/>
+<path vector-effect="non-scaling-stroke" d="M-300 -229.01960784313727 C100 -353.3333333333333 220 348.4313725490196 660 80 S1150 -310.7843137254902 1740 241.1764705882353"/>
+<path vector-effect="non-scaling-stroke" d="M-300 -203.52941176470588 C100 -320 220 357.6470588235294 660 90 S1150 -281.1764705882353 1740 251.76470588235293"/>
+<path vector-effect="non-scaling-stroke" d="M-300 -178.03921568627453 C100 -286.66666666666663 220 366.8627450980392 660 100 S1150 -251.5686274509804 1740 262.3529411764706"/>
+<path vector-effect="non-scaling-stroke" d="M-300 -152.54901960784315 C100 -253.33333333333334 220 376.078431372549 660 110 S1150 -221.9607843137255 1740 272.94117647058823"/>
+<path vector-effect="non-scaling-stroke" d="M-300 -127.05882352941177 C100 -220 220 385.29411764705884 660 120 S1150 -192.35294117647058 1740 283.52941176470586"/>
+<path vector-effect="non-scaling-stroke" d="M-300 -101.56862745098039 C100 -186.66666666666666 220 394.5098039215686 660 130 S1150 -162.74509803921566 1740 294.11764705882354"/>
+<path vector-effect="non-scaling-stroke" d="M-300 -76.07843137254903 C100 -153.33333333333331 220 403.72549019607845 660 140 S1150 -133.1372549019608 1740 304.70588235294116"/>
+<path vector-effect="non-scaling-stroke" d="M-300 -50.588235294117624 C100 -120 220 412.94117647058823 660 150 S1150 -103.52941176470586 1740 315.29411764705884"/>
+<path vector-effect="non-scaling-stroke" d="M-300 -25.09803921568627 C100 -86.66666666666669 220 422.156862745098 660 160 S1150 -73.921568627451 1740 325.88235294117646"/>
+<path vector-effect="non-scaling-stroke" d="M-300 0.3921568627451393 C100 -53.333333333333314 220 431.37254901960785 660 170 S1150 -44.31372549019608 1740 336.47058823529414"/>
+<path vector-effect="non-scaling-stroke" d="M-300 25.882352941176464 C100 -20 220 440.5882352941177 660 180 S1150 -14.70588235294116 1740 347.05882352941177"/>
+<path vector-effect="non-scaling-stroke" d="M-300 51.372549019607845 C100 13.333333333333314 220 449.80392156862746 660 190 S1150 14.901960784313701 1740 357.6470588235294"/>
+<path vector-effect="non-scaling-stroke" d="M-300 76.86274509803923 C100 46.666666666666686 220 459.01960784313724 660 200 S1150 44.509803921568675 1740 368.2352941176471"/>
+<path vector-effect="non-scaling-stroke" d="M-300 102.35294117647061 C100 80 220 468.2352941176471 660 210 S1150 74.11764705882354 1740 378.82352941176475"/>
+<path vector-effect="non-scaling-stroke" d="M-300 127.84313725490193 C100 113.33333333333337 220 477.45098039215685 660 220 S1150 103.7254901960784 1740 389.4117647058823"/>
+<path vector-effect="non-scaling-stroke" d="M-300 153.33333333333331 C100 146.66666666666663 220 486.66666666666663 660 230 S1150 133.33333333333331 1740 400"/>
+<path vector-effect="non-scaling-stroke" d="M-300 178.82352941176475 C100 180 220 495.88235294117646 660 240 S1150 162.9411764705883 1740 410.5882352941177"/>
+<path vector-effect="non-scaling-stroke" d="M-300 204.31372549019608 C100 213.33333333333337 220 505.0980392156863 660 250 S1150 192.5490196078432 1740 421.1764705882353"/>
+<path vector-effect="non-scaling-stroke" d="M-300 229.80392156862746 C100 246.66666666666663 220 514.313725490196 660 260 S1150 222.156862745098 1740 431.7647058823529"/>
+<path vector-effect="non-scaling-stroke" d="M-300 255.29411764705878 C100 280 220 523.5294117647059 660 270 S1150 251.76470588235293 1740 442.3529411764706"/>
+<path vector-effect="non-scaling-stroke" d="M-300 280.7843137254903 C100 313.33333333333337 220 532.7450980392157 660 280 S1150 281.37254901960785 1740 452.9411764705883"/>
+<path vector-effect="non-scaling-stroke" d="M-300 306.27450980392155 C100 346.66666666666663 220 541.9607843137255 660 290 S1150 310.98039215686276 1740 463.52941176470586"/>
+<path vector-effect="non-scaling-stroke" d="M-300 331.7647058823529 C100 380 220 551.1764705882354 660 300 S1150 340.5882352941177 1740 474.11764705882354"/>
+<path vector-effect="non-scaling-stroke" d="M-300 357.2549019607843 C100 413.33333333333326 220 560.3921568627451 660 310 S1150 370.1960784313725 1740 484.70588235294116"/>
+<path vector-effect="non-scaling-stroke" d="M-300 382.7450980392157 C100 446.66666666666663 220 569.6078431372549 660 320 S1150 399.8039215686274 1740 495.2941176470588"/>
+<path vector-effect="non-scaling-stroke" d="M-300 408.2352941176471 C100 480 220 578.8235294117646 660 330 S1150 429.4117647058823 1740 505.88235294117646"/>
+<path vector-effect="non-scaling-stroke" d="M-300 433.72549019607845 C100 513.3333333333334 220 588.0392156862745 660 340 S1150 459.01960784313735 1740 516.4705882352941"/>
+<path vector-effect="non-scaling-stroke" d="M-300 459.2156862745097 C100 546.6666666666666 220 597.2549019607843 660 350 S1150 488.62745098039215 1740 527.0588235294117"/>
+<path vector-effect="non-scaling-stroke" d="M-300 484.7058823529412 C100 580 220 606.4705882352941 660 360 S1150 518.2352941176471 1740 537.6470588235295"/>
+<path vector-effect="non-scaling-stroke" d="M-300 510.1960784313725 C100 613.3333333333333 220 615.686274509804 660 370 S1150 547.8431372549019 1740 548.2352941176471"/>
+<path vector-effect="non-scaling-stroke" d="M-300 535.6862745098039 C100 646.6666666666667 220 624.9019607843137 660 380 S1150 577.4509803921568 1740 558.8235294117646"/>
+<path vector-effect="non-scaling-stroke" d="M-300 561.1764705882354 C100 680 220 634.1176470588235 660 390 S1150 607.0588235294118 1740 569.4117647058824"/>
+<path vector-effect="non-scaling-stroke" d="M-300 586.6666666666666 C100 713.3333333333333 220 643.3333333333333 660 400 S1150 636.6666666666666 1740 580"/>
+<path vector-effect="non-scaling-stroke" d="M-300 612.156862745098 C100 746.6666666666667 220 652.5490196078431 660 410 S1150 666.2745098039215 1740 590.5882352941176"/>
+<path vector-effect="non-scaling-stroke" d="M-300 637.6470588235295 C100 780 220 661.7647058823529 660 420 S1150 695.8823529411766 1740 601.1764705882354"/>
+<path vector-effect="non-scaling-stroke" d="M-300 663.1372549019608 C100 813.3333333333333 220 670.9803921568628 660 430 S1150 725.4901960784314 1740 611.7647058823529"/>
+<path vector-effect="non-scaling-stroke" d="M-300 688.6274509803922 C100 846.6666666666667 220 680.1960784313726 660 440 S1150 755.0980392156864 1740 622.3529411764706"/>
+<path vector-effect="non-scaling-stroke" d="M-300 714.1176470588234 C100 880 220 689.4117647058823 660 450 S1150 784.705882352941 1740 632.9411764705883"/>
+<path vector-effect="non-scaling-stroke" d="M-300 739.6078431372549 C100 913.3333333333333 220 698.6274509803922 660 460 S1150 814.313725490196 1740 643.5294117647059"/>
+<path vector-effect="non-scaling-stroke" d="M-300 765.0980392156864 C100 946.6666666666667 220 707.843137254902 660 470 S1150 843.921568627451 1740 654.1176470588235"/>
+<path vector-effect="non-scaling-stroke" d="M-300 790.5882352941176 C100 980 220 717.0588235294117 660 480 S1150 873.5294117647059 1740 664.7058823529412"/>
+<path vector-effect="non-scaling-stroke" d="M-300 816.078431372549 C100 1013.3333333333333 220 726.2745098039215 660 490 S1150 903.1372549019609 1740 675.2941176470588"/>
+<path vector-effect="non-scaling-stroke" d="M-300 841.5686274509806 C100 1046.6666666666667 220 735.4901960784314 660 500 S1150 932.7450980392157 1740 685.8823529411766"/>
+<path vector-effect="non-scaling-stroke" d="M-300 867.0588235294117 C100 1080 220 744.7058823529412 660 510 S1150 962.3529411764705 1740 696.4705882352941"/>
+<path vector-effect="non-scaling-stroke" d="M-300 892.5490196078431 C100 1113.3333333333333 220 753.921568627451 660 520 S1150 991.9607843137255 1740 707.0588235294117"/>
+<path vector-effect="non-scaling-stroke" d="M-300 918.0392156862745 C100 1146.6666666666665 220 763.1372549019608 660 530 S1150 1021.5686274509803 1740 717.6470588235294"/>
+<path vector-effect="non-scaling-stroke" d="M-300 943.5294117647059 C100 1180 220 772.3529411764706 660 540 S1150 1051.1764705882354 1740 728.2352941176471"/>
+<path vector-effect="non-scaling-stroke" d="M-300 969.0196078431372 C100 1213.3333333333335 220 781.5686274509803 660 550 S1150 1080.7843137254902 1740 738.8235294117648"/>
+<path vector-effect="non-scaling-stroke" d="M-300 994.5098039215686 C100 1246.6666666666665 220 790.7843137254902 660 560 S1150 1110.392156862745 1740 749.4117647058823"/>
+<path vector-effect="non-scaling-stroke" d="M-300 1020 C100 1280 220 800 660 570 S1150 1140 1740 760"/>
+</g></svg><div class="container">
+<div><div class="kicker">AI • Cloud • Digital Transformation</div>
+<h1>Let's innovate <em>into the future</em></h1>
+<p>I'm an AI, Cloud & Digital Transformation Leader, currently a Founding Partner at Unity Advisory, with 23+ years of experience driving digital transformations. With a PhD in AI, I have proven success building high-performing teams and delivering complex solutions across Government, Telco, Media, and Life Sciences sectors.</p>
+<div class="actions"><a href="#experiments">Experiments ↗</a><a href="#contact">Get in touch ↗</a></div></div>
+<img class="portrait" src="naveen-photo.png" alt="Naveen Thomas"></div></section>
+<section class="videos" id="videos">
             <div class="container">
-                <div class="photo-banner-layout">
-                    <div class="photo-container">
-                        <div class="mirror-wrapper">
-                            <div class="mirror-frame">
-                                <img src="naveen-photo.png" alt="Naveen Thomas" style="width: 350px; height: 350px; object-fit: cover; border-radius: 50%; margin: 0; display: block;">
-                                <div class="mirror-reflection"></div>
-                                <div class="mirror-shine"></div>
-                            </div>
-                            <div class="mirror-ground-reflection"></div>
-                        </div>
-                    </div>
-                    <div class="banner-text-container">
-                        <h1 class="banner-text">Let's innovate into the future</h1>
-                        <div class="banner-subtitle">AI • Cloud • Digital Transformation</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="hero" id="about">
-            <div class="container">
-                <div class="hero-content-single">
-                    <div class="hero-text-centered scroll-animate">
-                        <h1>About me</h1>
-                        <p>I'm an AI, Cloud & Digital Transformation Leader, currently a Founding Partner at Unity Advisory, with 23+ years of experience driving digital transformations. With a PhD in AI, I have proven success building high-performing teams and delivering complex solutions across Government, Telco, Media, and Life Sciences sectors.</p>
-                    </div>
-                </div>
-                <div style="text-align: center;">
-                    <a href="#top" class="back-to-top">Back to Top</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="videos" id="videos">
-            <div class="container">
-                <h2 class="scroll-animate">Innovation Cafe Videos</h2>
+                <h2 class="scroll-animate"><svg class="title-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3Z"/></svg>Innovation Cafe Videos</h2>
                 <p class="videos-intro scroll-animate">Watch my latest insights on AI, technology, and innovation on my YouTube channel</p>
                 
                 <div class="videos-grid">
@@ -1806,7 +278,7 @@
 
         <section class="publications" id="podcasts" aria-labelledby="podcast-title">
             <div class="container">
-                <h2 id="podcast-title" class="scroll-animate">Podcasts</h2>
+                <h2 id="podcast-title" class="scroll-animate"><svg class="title-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg>Podcasts</h2>
                 <p class="publications-intro scroll-animate">I joined host Tim Smith for four conversations about AI in government on EY’s <em>Leading into Tomorrow</em>.</p>
                 <div class="publications-grid">
                     <article class="publication-card scroll-animate">
@@ -1859,7 +331,7 @@
 
         <section class="publications" id="publications">
             <div class="container">
-                <h2 class="scroll-animate">Publications & Research</h2>
+                <h2 class="scroll-animate"><svg class="title-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Publications & Research</h2>
                 <p class="publications-intro scroll-animate">Academic publications and research contributions in AI, computer vision, and technology innovation</p>
                 
                 <div class="publications-grid">
@@ -1916,7 +388,7 @@
 
         <section class="publications" id="experiments">
             <div class="container">
-                <h2 class="scroll-animate">Experiments</h2>
+                <h2 class="scroll-animate"><svg class="title-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7L4 20q-.5 1.5 1.5 1.5h13q2 0 1.5-1.5l-6-10V3M8 14q2-1 4 0t4 0"/></svg>Experiments</h2>
                 <p class="publications-intro scroll-animate">A collection of interactive experiments and prototypes. Explore the projects and see what I’m exploring.</p>
 
                 <div class="publications-grid">
@@ -1944,7 +416,7 @@
             <div class="container">
                 <div class="career-content">
                     <div class="career-intro scroll-animate-slide-left">
-                        <h2>Career Journey</h2>
+                        <h2><svg class="title-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0m-10 1v3"/></svg>Career Journey</h2>
                         <p>Founding Partner & AI Advisory Leader at Unity Advisory, with 23+ years of experience in technology consulting. PhD in AI with a unique blend of technical, commercial and business acumen, delivering significant impact at board and CxO levels across complex digital transformations.</p>
                         
                         <div class="stats-grid">
@@ -2026,7 +498,7 @@
 
         <section class="services" id="skills">
             <div class="container">
-                <h2 class="scroll-animate">Core Skills</h2>
+                <h2 class="scroll-animate"><svg class="title-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 1.5 7.5 12 13l10.5-5.5ZM2 12l10 5 10-5M2 16.5l10 5 10-5"/></svg>Core Skills</h2>
                 <div class="services-grid">
                     <div class="service-card scroll-animate">
                         <h3>Artificial Intelligence</h3>
@@ -2077,7 +549,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section" style="text-align: center;">
-                    <h4>Follow</h4>
+                    <h4><svg class="title-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>Follow</h4>
                     <p><a href="https://www.linkedin.com/in/naveenthomas1">LinkedIn</a></p>
                 </div>
             </div>
@@ -2087,248 +559,23 @@
         </div>
     </footer>
 
-    <!-- Right Side Navigation -->
-    <div class="nav-overlay" id="navOverlay"></div>
-    
-    <button class="nav-toggle" id="navToggle">
-        ☰
-    </button>
-
-    <nav class="side-nav" id="sideNav">
-        <div class="side-nav-content">
-            <div class="side-nav-section">
-                <h4>Navigation</h4>
-                <ul class="side-nav-links">
-                    <li><a href="#top">Home</a></li>
-                    <li><a href="#about">About Me</a></li>
-                    <li><a href="#videos">Innovation Cafe</a></li>
-                    <li><a href="#podcasts">Podcasts</a></li>
-                    <li><a href="#publications">Publications</a></li>
-                    <li><a href="#experiments">Experiments</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#skills">Core Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li><a href="https://www.linkedin.com/in/naveenthomas1" target="_blank">LinkedIn Profile</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
     <script>
-        // Navigation Toggle Functionality
-        const navToggle = document.getElementById('navToggle');
-        const sideNav = document.getElementById('sideNav');
-        const navOverlay = document.getElementById('navOverlay');
-        const navLinks = document.querySelectorAll('.side-nav-links a');
+const menu=document.querySelector('#menu'), links=document.querySelector('#links'),theme=document.querySelector('#theme');
+function toggle(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!links.classList.contains('open'));
+links.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
 
-        // Toggle navigation
-        function toggleNav() {
-            navToggle.classList.toggle('active');
-            sideNav.classList.toggle('active');
-            navOverlay.classList.toggle('active');
-        }
-
-        // Close navigation
-        function closeNav() {
-            navToggle.classList.remove('active');
-            sideNav.classList.remove('active');
-            navOverlay.classList.remove('active');
-        }
-
-        // Event listeners
-        navToggle.addEventListener('click', toggleNav);
-        navOverlay.addEventListener('click', closeNav);
-
-        // Close nav when clicking on internal links
-        navLinks.forEach(link => {
-            if (!link.hasAttribute('target')) {
-                link.addEventListener('click', closeNav);
-            }
-        });
-
-        // Highlight active section
-        function updateActiveLink() {
-            const sections = ['top', 'about', 'videos', 'podcasts', 'publications', 'experiments', 'experience', 'skills', 'contact'];
-            const scrollPosition = window.scrollY + 100;
-
-            sections.forEach(sectionId => {
-                const section = document.getElementById(sectionId) || document.body;
-                const link = document.querySelector(`.side-nav-links a[href="#${sectionId}"]`);
-                
-                if (link) {
-                    const sectionTop = section.offsetTop;
-                    const sectionBottom = sectionTop + section.offsetHeight;
-                    
-                    if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-                        // Remove active class from all links
-                        navLinks.forEach(l => l.classList.remove('active'));
-                        // Add active class to current link
-                        link.classList.add('active');
-                    }
-                }
-            });
-        }
-
-        // Update active link on scroll
-        window.addEventListener('scroll', updateActiveLink);
-        
-        // Initial call to set active link
-        updateActiveLink();
-
-        // Close navigation on escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeNav();
-            }
-        });
-
-        // Scroll Animations
-        const animatedElements = document.querySelectorAll('.scroll-animate, .scroll-animate-slide-left, .scroll-animate-slide-right, .scroll-animate-scale');
-        const header = document.querySelector('header');
-
-        function checkAnimation() {
-            const windowHeight = window.innerHeight;
-            const scrollPosition = window.scrollY;
-
-            // Header scroll effect
-            if (scrollPosition > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-
-            // Element animations
-            animatedElements.forEach(element => {
-                const elementTop = element.offsetTop;
-                const elementHeight = element.offsetHeight;
-                const elementBottom = elementTop + elementHeight;
-
-                // Trigger animation when element is 20% visible
-                if (scrollPosition + windowHeight > elementTop + (elementHeight * 0.2)) {
-                    element.classList.add('animate');
-                }
-            });
-        }
-
-        // Subtle parallax effect for hero image
-        function handleParallax() {
-            const heroImage = document.querySelector('.hero-image');
-            if (heroImage) {
-                const scrolled = window.pageYOffset;
-                const rate = scrolled * -0.05; // Much more subtle movement
-                heroImage.style.transform = `translateY(${rate}px)`;
-            }
-        }
-
-        // Throttled scroll event for better performance
-        let ticking = false;
-
-        function updateAnimations() {
-            checkAnimation();
-            handleParallax();
-            ticking = false;
-        }
-
-        window.addEventListener('scroll', () => {
-            if (!ticking) {
-                requestAnimationFrame(updateAnimations);
-                ticking = true;
-            }
-        });
-
-        // Initial check for elements already in view
-        checkAnimation();
-
-        // Fix nav-toggle positioning immediately on load
-        function fixNavTogglePosition() {
-            const navToggle = document.getElementById('navToggle');
-            if (navToggle) {
-                // Force proper positioning
-                navToggle.style.position = 'fixed';
-                navToggle.style.zIndex = '1001';
-                
-                if (window.innerWidth <= 768) {
-                    navToggle.style.right = '15px';
-                    navToggle.style.top = '15px';
-                } else {
-                    navToggle.style.right = '20px';
-                    navToggle.style.top = '20px';
-                }
-            }
-        }
-
-        // Fix positioning immediately when DOM is ready
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', fixNavTogglePosition);
-        } else {
-            fixNavTogglePosition();
-        }
-
-        // Fix on window load and resize
-        window.addEventListener('load', fixNavTogglePosition);
-        window.addEventListener('resize', fixNavTogglePosition);
-
-        // Also fix after a very short delay to catch any layout shifts
-        setTimeout(fixNavTogglePosition, 50);
-        setTimeout(fixNavTogglePosition, 200);
-
-        // Enable animations after layout is stable
-        function enableAnimations() {
-            document.body.classList.add('animations-ready');
-        }
-
-        // Wait for layout to stabilize before starting animations
-        setTimeout(enableAnimations, 300);
-        
-        // Also enable on window load as backup
-        window.addEventListener('load', () => {
-            setTimeout(enableAnimations, 100);
-        });
-
-        // Scroll-based nav-toggle visibility
-        let lastScrollTop = 0;
-        let scrollTimer = null;
-
-        function handleNavToggleScroll() {
-            const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            
-            // Clear any existing timer
-            if (scrollTimer) {
-                clearTimeout(scrollTimer);
-            }
-            
-            // Hide button when scrolling down, show when scrolling up
-            if (currentScrollTop > lastScrollTop && currentScrollTop > 100) {
-                // Scrolling down
-                navToggle.classList.add('hide-on-scroll');
-                navToggle.classList.remove('show-on-scroll');
-            } else if (currentScrollTop < lastScrollTop) {
-                // Scrolling up
-                navToggle.classList.remove('hide-on-scroll');
-                navToggle.classList.add('show-on-scroll');
-            }
-            
-            // Show button when scroll stops
-            scrollTimer = setTimeout(() => {
-                navToggle.classList.remove('hide-on-scroll');
-                navToggle.classList.add('show-on-scroll');
-            }, 150);
-            
-            lastScrollTop = currentScrollTop <= 0 ? 0 : currentScrollTop;
-        }
-
-        // Add scroll listener for nav-toggle visibility
-        window.addEventListener('scroll', handleNavToggleScroll);
-        
-        // Ensure button is visible when side nav is open
-        const originalToggleNav = toggleNav;
-        toggleNav = function() {
-            originalToggleNav();
-            if (sideNav.classList.contains('active')) {
-                navToggle.classList.remove('hide-on-scroll');
-                navToggle.classList.add('show-on-scroll');
-            }
-        };
-    </script>
-</body>
-</html>
+</script><script>
+(()=>{
+const button=document.getElementById('theme');
+function setMode(dark){
+document.documentElement.dataset.theme=dark?'dark':'light';
+button.setAttribute('aria-pressed',dark);
+button.textContent=dark?'☀':'☾';
+}
+function restore(){try{setMode(localStorage.getItem('ivory-mode')==='dark')}catch{}}
+restore();window.addEventListener('pageshow',restore);
+button.onclick=()=>{setMode(document.documentElement.dataset.theme!=='dark');try{localStorage.setItem('ivory-mode',document.documentElement.dataset.theme)}catch{}};
+})();
+</script></body></html>
