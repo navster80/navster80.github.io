@@ -772,6 +772,38 @@
             line-height: 1.6;
         }
 
+        #podcasts { background: #f0f4f6; scroll-margin-top: 80px; }
+        #podcasts .publications-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); }
+        #podcasts .publication-card { display: flex; flex-direction: column; align-items: flex-start; }
+        .listen-links {
+            margin-top: auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+            border-top: 1px solid #e2e7ea;
+            padding-top: 10px;
+            gap: 4px 10px;
+        }
+        .listen-links a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            font-size: 14px;
+            color: #354752;
+            text-decoration: none;
+        }
+        .listen-links small { display: block; color: #596974; line-height: 1.2; }
+        .listen-links a:hover span, .listen-links a:focus-visible span { text-decoration: underline; }
+        @media (max-width: 480px) {
+            .listen-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .listen-links a { font-size: 13px; gap: 5px; }
+            .listen-links svg, .listen-links img { flex-shrink: 0; }
+        }
+        @media (min-width: 769px) and (max-width: 1150px) {
+            .nav-links { gap: 1.5vw; }
+        }
+
         /* Publications Section */
         .publications {
             padding: 80px 0;
@@ -1633,6 +1665,7 @@
             <ul class="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#videos">Videos</a></li>
+                <li><a href="#podcasts">Podcasts</a></li>
                 <li><a href="#publications">Publications</a></li>
                 <li><a href="#experiments">Experiments</a></li>
                 <li><a href="#experience">Experience</a></li>
@@ -1767,6 +1800,59 @@
                 </div>
                 <div style="text-align: center;">
                     <a href="#top" class="back-to-top">Back to Top</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="publications" id="podcasts" aria-labelledby="podcast-title">
+            <div class="container">
+                <h2 id="podcast-title" class="scroll-animate">Podcasts</h2>
+                <p class="publications-intro scroll-animate">I joined host Tim Smith for four conversations about AI in government on EY’s <em>Leading into Tomorrow</em>.</p>
+                <div class="publications-grid">
+                    <article class="publication-card scroll-animate">
+                        <div class="publication-type">April 2025 · 20:59</div>
+                        <h3>Why thinking fast and slow is the best way to prepare for an AI future</h3>
+                        <p class="publication-description">With Harvey Lewis</p>
+                        <div class="listen-links">
+                            <a href="https://open.spotify.com/show/1Kjbl7cEaEzpnzDKhiB39H" target="_blank" rel="noopener" aria-label="Browse Leading into Tomorrow on Spotify (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M5 8Q12 5 19 9M6 12Q12 9.5 18 13M7 16Q12 14 17 17" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round"/></svg><span>Spotify <small>Series</small></span></a>
+                            <a href="https://podcasts.apple.com/gb/podcast/leading-into-tomorrow/id1593232645?i=1000705243562" target="_blank" rel="noopener" aria-label="Listen with Harvey Lewis on Apple Podcasts (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#a338da"/><path d="M8 19a8.5 8.5 0 1 1 8 0M8 15a5.5 5.5 0 1 1 8 0" fill="none" stroke="white" stroke-width="1.4"/><circle cx="12" cy="10" r="2" fill="white"/><path fill="white" d="M9.5 15Q9 12 12 13Q15 12 14.5 15L13.5 21H10.5Z"/></svg><span>Apple Podcasts</span></a>
+                            <a href="https://music.amazon.com/podcasts/462439e2-b557-4daf-a1c8-a5d33cb6a0ad" target="_blank" rel="noopener" aria-label="Browse Leading into Tomorrow on Amazon Music (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#082438"/><path d="M3 14Q11 20 20 14M17 13L21 13L20 17" stroke="#45deff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13 5v6a2 1.6 0 1 1-1.5-1.6V5l5 1v2L13 7Z" fill="#45deff"/></svg><span>Amazon Music <small>Series</small></span></a>
+                            <a href="https://eygov.podbean.com/e/ai-in-government-why-thinking-fast-and-slow-is-the-best-way-to-prepare-for-an-ai-future/" target="_blank" rel="noopener" aria-label="Listen with Harvey Lewis on Podbean (new tab)"><img width="21" height="21" alt="" src="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAQAABEXAAARFwAAAAAAAAAAAACBgYH/gYGB/3p6ev90dHT/d3d3/2xsbP+0tLT//////6Ghof9ycnL/qKio///////+/v7/////////////////goKC/3t7e/+np6f/zs7O/8nJyf/BwcH/3d3d//////+jo6P/cnJy/6ioqP///////v7+/////////////////4ODg/94eHj/vLy8//j4+P/s7Oz/+fn5////////////oqKi/3Jycv+mpqb///////7+/v////////////////+BgYH/gYGB/3h4eP9xcXH/Z2dn/8HBwf//////5eXl/4ODg/9/f3//hYWF/+rq6v///////v7+////////////goKC/3t7e/+kpKT/yMjI/729vf/l5eX//////6Kiov94eHj/f39//3d3d/+oqKj///////7+/v///////////4WFhf95eXn/wMDA//39/f/w8PD/+fn5/9jY2P97e3v/goKC/7Ozs/+CgoL/fHx8/9vb2////////v7+//////96enr/eXl5/3h4eP93d3f/cnJy/8nJyf+VlZX/bGxs/5+fn///////np6e/21tbf+RkZH//Pz8////////////o6Oj/6Kiov+jo6P/nZ2d/7i4uP/b29v/nZ2d/5+fn//f39///////9/f3/+fn5//nJyc/97e3v///////v7+/////////////////////////////f7+///////////////////////////////////////+/v7////////////6/f7///7+/////v////7///7+//7////6/v7/+f3+//v+/v/9/////f7+//3+/v/+/v7/////////////////4Pz+/7T3/v+i9v7/ufj+/+T8///////////////////////////////////9////+/////v////8/////f/////////1/v//xPn//3ny/v866/7/KOr+/0jt/v+A8v7/tfj//9v7///3/v/////////////////////////////+////////////////////+P7//7f4/v9V7v7/Ceb+/wDj/v8A5f7/F+j+/0Ls/v9r8P7/lfX+/8D5///j/P/////////////9////+/////////////////////X+//+u9/7/TO3+/wfm/v8A4/7/AOP+/wDk/v8A5f7/Cef+/////////////////////////////P////z//////////v/////////n/P//mPX+/0Ds/v8H5/7/AOX+/wDl/v///////////////////////////////////////v////v////8////////////////////0fr//2/x/v8Z6P7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="><span>Podbean</span></a>
+                        </div>
+                    </article>
+                    <article class="publication-card scroll-animate">
+                        <div class="publication-type">April 2025 · 19:31</div>
+                        <h3>How governments, their agencies and people can effectively adopt AI</h3>
+                        <p class="publication-description">With Alex Bennett</p>
+                        <div class="listen-links">
+                            <a href="https://open.spotify.com/show/1Kjbl7cEaEzpnzDKhiB39H" target="_blank" rel="noopener" aria-label="Browse Leading into Tomorrow on Spotify (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M5 8Q12 5 19 9M6 12Q12 9.5 18 13M7 16Q12 14 17 17" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round"/></svg><span>Spotify <small>Series</small></span></a>
+                            <a href="https://podcasts.apple.com/gb/podcast/leading-into-tomorrow/id1593232645?i=1000705243530" target="_blank" rel="noopener" aria-label="Listen with Alex Bennett on Apple Podcasts (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#a338da"/><path d="M8 19a8.5 8.5 0 1 1 8 0M8 15a5.5 5.5 0 1 1 8 0" fill="none" stroke="white" stroke-width="1.4"/><circle cx="12" cy="10" r="2" fill="white"/><path fill="white" d="M9.5 15Q9 12 12 13Q15 12 14.5 15L13.5 21H10.5Z"/></svg><span>Apple Podcasts</span></a>
+                            <a href="https://music.amazon.com/podcasts/462439e2-b557-4daf-a1c8-a5d33cb6a0ad" target="_blank" rel="noopener" aria-label="Browse Leading into Tomorrow on Amazon Music (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#082438"/><path d="M3 14Q11 20 20 14M17 13L21 13L20 17" stroke="#45deff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13 5v6a2 1.6 0 1 1-1.5-1.6V5l5 1v2L13 7Z" fill="#45deff"/></svg><span>Amazon Music <small>Series</small></span></a>
+                            <a href="https://eygov.podbean.com/e/ai-in-government-how-governments-their-agencies-and-people-can-effectively-adopt-ai/" target="_blank" rel="noopener" aria-label="Listen with Alex Bennett on Podbean (new tab)"><img width="21" height="21" alt="" src="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAQAABEXAAARFwAAAAAAAAAAAACBgYH/gYGB/3p6ev90dHT/d3d3/2xsbP+0tLT//////6Ghof9ycnL/qKio///////+/v7/////////////////goKC/3t7e/+np6f/zs7O/8nJyf/BwcH/3d3d//////+jo6P/cnJy/6ioqP///////v7+/////////////////4ODg/94eHj/vLy8//j4+P/s7Oz/+fn5////////////oqKi/3Jycv+mpqb///////7+/v////////////////+BgYH/gYGB/3h4eP9xcXH/Z2dn/8HBwf//////5eXl/4ODg/9/f3//hYWF/+rq6v///////v7+////////////goKC/3t7e/+kpKT/yMjI/729vf/l5eX//////6Kiov94eHj/f39//3d3d/+oqKj///////7+/v///////////4WFhf95eXn/wMDA//39/f/w8PD/+fn5/9jY2P97e3v/goKC/7Ozs/+CgoL/fHx8/9vb2////////v7+//////96enr/eXl5/3h4eP93d3f/cnJy/8nJyf+VlZX/bGxs/5+fn///////np6e/21tbf+RkZH//Pz8////////////o6Oj/6Kiov+jo6P/nZ2d/7i4uP/b29v/nZ2d/5+fn//f39///////9/f3/+fn5//nJyc/97e3v///////v7+/////////////////////////////f7+///////////////////////////////////////+/v7////////////6/f7///7+/////v////7///7+//7////6/v7/+f3+//v+/v/9/////f7+//3+/v/+/v7/////////////////4Pz+/7T3/v+i9v7/ufj+/+T8///////////////////////////////////9////+/////v////8/////f/////////1/v//xPn//3ny/v866/7/KOr+/0jt/v+A8v7/tfj//9v7///3/v/////////////////////////////+////////////////////+P7//7f4/v9V7v7/Ceb+/wDj/v8A5f7/F+j+/0Ls/v9r8P7/lfX+/8D5///j/P/////////////9////+/////////////////////X+//+u9/7/TO3+/wfm/v8A4/7/AOP+/wDk/v8A5f7/Cef+/////////////////////////////P////z//////////v/////////n/P//mPX+/0Ds/v8H5/7/AOX+/wDl/v///////////////////////////////////////v////v////8////////////////////0fr//2/x/v8Z6P7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="><span>Podbean</span></a>
+                        </div>
+                    </article>
+                    <article class="publication-card scroll-animate">
+                        <div class="publication-type">April 2025 · 21:09</div>
+                        <h3>Why governments must address AI’s risks to realize its societal benefits</h3>
+                        <p class="publication-description">With Neil Bacon</p>
+                        <div class="listen-links">
+                            <a href="https://open.spotify.com/show/1Kjbl7cEaEzpnzDKhiB39H" target="_blank" rel="noopener" aria-label="Browse Leading into Tomorrow on Spotify (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M5 8Q12 5 19 9M6 12Q12 9.5 18 13M7 16Q12 14 17 17" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round"/></svg><span>Spotify <small>Series</small></span></a>
+                            <a href="https://podcasts.apple.com/gb/podcast/leading-into-tomorrow/id1593232645?i=1000705237874" target="_blank" rel="noopener" aria-label="Listen with Neil Bacon on Apple Podcasts (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#a338da"/><path d="M8 19a8.5 8.5 0 1 1 8 0M8 15a5.5 5.5 0 1 1 8 0" fill="none" stroke="white" stroke-width="1.4"/><circle cx="12" cy="10" r="2" fill="white"/><path fill="white" d="M9.5 15Q9 12 12 13Q15 12 14.5 15L13.5 21H10.5Z"/></svg><span>Apple Podcasts</span></a>
+                            <a href="https://music.amazon.com/podcasts/462439e2-b557-4daf-a1c8-a5d33cb6a0ad" target="_blank" rel="noopener" aria-label="Browse Leading into Tomorrow on Amazon Music (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#082438"/><path d="M3 14Q11 20 20 14M17 13L21 13L20 17" stroke="#45deff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13 5v6a2 1.6 0 1 1-1.5-1.6V5l5 1v2L13 7Z" fill="#45deff"/></svg><span>Amazon Music <small>Series</small></span></a>
+                            <a href="https://eygov.podbean.com/e/ai-in-government-why-governments-must-address-ai-s-risks-to-realize-its-societal-benefits/" target="_blank" rel="noopener" aria-label="Listen with Neil Bacon on Podbean (new tab)"><img width="21" height="21" alt="" src="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAQAABEXAAARFwAAAAAAAAAAAACBgYH/gYGB/3p6ev90dHT/d3d3/2xsbP+0tLT//////6Ghof9ycnL/qKio///////+/v7/////////////////goKC/3t7e/+np6f/zs7O/8nJyf/BwcH/3d3d//////+jo6P/cnJy/6ioqP///////v7+/////////////////4ODg/94eHj/vLy8//j4+P/s7Oz/+fn5////////////oqKi/3Jycv+mpqb///////7+/v////////////////+BgYH/gYGB/3h4eP9xcXH/Z2dn/8HBwf//////5eXl/4ODg/9/f3//hYWF/+rq6v///////v7+////////////goKC/3t7e/+kpKT/yMjI/729vf/l5eX//////6Kiov94eHj/f39//3d3d/+oqKj///////7+/v///////////4WFhf95eXn/wMDA//39/f/w8PD/+fn5/9jY2P97e3v/goKC/7Ozs/+CgoL/fHx8/9vb2////////v7+//////96enr/eXl5/3h4eP93d3f/cnJy/8nJyf+VlZX/bGxs/5+fn///////np6e/21tbf+RkZH//Pz8////////////o6Oj/6Kiov+jo6P/nZ2d/7i4uP/b29v/nZ2d/5+fn//f39///////9/f3/+fn5//nJyc/97e3v///////v7+/////////////////////////////f7+///////////////////////////////////////+/v7////////////6/f7///7+/////v////7///7+//7////6/v7/+f3+//v+/v/9/////f7+//3+/v/+/v7/////////////////4Pz+/7T3/v+i9v7/ufj+/+T8///////////////////////////////////9////+/////v////8/////f/////////1/v//xPn//3ny/v866/7/KOr+/0jt/v+A8v7/tfj//9v7///3/v/////////////////////////////+////////////////////+P7//7f4/v9V7v7/Ceb+/wDj/v8A5f7/F+j+/0Ls/v9r8P7/lfX+/8D5///j/P/////////////9////+/////////////////////X+//+u9/7/TO3+/wfm/v8A4/7/AOP+/wDk/v8A5f7/Cef+/////////////////////////////P////z//////////v/////////n/P//mPX+/0Ds/v8H5/7/AOX+/wDl/v///////////////////////////////////////v////v////8////////////////////0fr//2/x/v8Z6P7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="><span>Podbean</span></a>
+                        </div>
+                    </article>
+                    <article class="publication-card scroll-animate">
+                        <div class="publication-type">October 2024 · 17:08</div>
+                        <h3>More efficient operations and a more personalized service</h3>
+                        <p class="publication-description">With Rajiv Peter</p>
+                        <div class="listen-links">
+                            <a href="https://open.spotify.com/episode/0M3MeTB6FZ1iDbzfwBSnrB" target="_blank" rel="noopener" aria-label="Listen with Rajiv Peter on Spotify (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M5 8Q12 5 19 9M6 12Q12 9.5 18 13M7 16Q12 14 17 17" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round"/></svg><span>Spotify</span></a>
+                            <a href="https://podcasts.apple.com/gb/podcast/leading-into-tomorrow/id1593232645?i=1000671658412" target="_blank" rel="noopener" aria-label="Listen with Rajiv Peter on Apple Podcasts (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#a338da"/><path d="M8 19a8.5 8.5 0 1 1 8 0M8 15a5.5 5.5 0 1 1 8 0" fill="none" stroke="white" stroke-width="1.4"/><circle cx="12" cy="10" r="2" fill="white"/><path fill="white" d="M9.5 15Q9 12 12 13Q15 12 14.5 15L13.5 21H10.5Z"/></svg><span>Apple Podcasts</span></a>
+                            <a href="https://music.amazon.com/podcasts/462439e2-b557-4daf-a1c8-a5d33cb6a0ad/episodes/ae6f3583-5207-47ea-aa99-cc40066c06c9/leading-into-tomorrow-ai-in-government---more-efficient-operations-and-a-more-personalized-service" target="_blank" rel="noopener" aria-label="Listen with Rajiv Peter on Amazon Music (new tab)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#082438"/><path d="M3 14Q11 20 20 14M17 13L21 13L20 17" stroke="#45deff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13 5v6a2 1.6 0 1 1-1.5-1.6V5l5 1v2L13 7Z" fill="#45deff"/></svg><span>Amazon Music</span></a>
+                            <a href="https://eygov.podbean.com/e/2ai-in-government-more-efficient-operations-and-a-more-personalized-service-ep-2/" target="_blank" rel="noopener" aria-label="Listen with Rajiv Peter on Podbean (new tab)"><img width="21" height="21" alt="" src="data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAQAABEXAAARFwAAAAAAAAAAAACBgYH/gYGB/3p6ev90dHT/d3d3/2xsbP+0tLT//////6Ghof9ycnL/qKio///////+/v7/////////////////goKC/3t7e/+np6f/zs7O/8nJyf/BwcH/3d3d//////+jo6P/cnJy/6ioqP///////v7+/////////////////4ODg/94eHj/vLy8//j4+P/s7Oz/+fn5////////////oqKi/3Jycv+mpqb///////7+/v////////////////+BgYH/gYGB/3h4eP9xcXH/Z2dn/8HBwf//////5eXl/4ODg/9/f3//hYWF/+rq6v///////v7+////////////goKC/3t7e/+kpKT/yMjI/729vf/l5eX//////6Kiov94eHj/f39//3d3d/+oqKj///////7+/v///////////4WFhf95eXn/wMDA//39/f/w8PD/+fn5/9jY2P97e3v/goKC/7Ozs/+CgoL/fHx8/9vb2////////v7+//////96enr/eXl5/3h4eP93d3f/cnJy/8nJyf+VlZX/bGxs/5+fn///////np6e/21tbf+RkZH//Pz8////////////o6Oj/6Kiov+jo6P/nZ2d/7i4uP/b29v/nZ2d/5+fn//f39///////9/f3/+fn5//nJyc/97e3v///////v7+/////////////////////////////f7+///////////////////////////////////////+/v7////////////6/f7///7+/////v////7///7+//7////6/v7/+f3+//v+/v/9/////f7+//3+/v/+/v7/////////////////4Pz+/7T3/v+i9v7/ufj+/+T8///////////////////////////////////9////+/////v////8/////f/////////1/v//xPn//3ny/v866/7/KOr+/0jt/v+A8v7/tfj//9v7///3/v/////////////////////////////+////////////////////+P7//7f4/v9V7v7/Ceb+/wDj/v8A5f7/F+j+/0Ls/v9r8P7/lfX+/8D5///j/P/////////////9////+/////////////////////X+//+u9/7/TO3+/wfm/v8A4/7/AOP+/wDk/v8A5f7/Cef+/////////////////////////////P////z//////////v/////////n/P//mPX+/0Ds/v8H5/7/AOX+/wDl/v///////////////////////////////////////v////v////8////////////////////0fr//2/x/v8Z6P7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="><span>Podbean</span></a>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -2016,6 +2102,7 @@
                     <li><a href="#top">Home</a></li>
                     <li><a href="#about">About Me</a></li>
                     <li><a href="#videos">Innovation Cafe</a></li>
+                    <li><a href="#podcasts">Podcasts</a></li>
                     <li><a href="#publications">Publications</a></li>
                     <li><a href="#experiments">Experiments</a></li>
                     <li><a href="#experience">Experience</a></li>
@@ -2061,7 +2148,7 @@
 
         // Highlight active section
         function updateActiveLink() {
-            const sections = ['top', 'about', 'videos', 'publications', 'experiments', 'experience', 'skills', 'contact'];
+            const sections = ['top', 'about', 'videos', 'podcasts', 'publications', 'experiments', 'experience', 'skills', 'contact'];
             const scrollPosition = window.scrollY + 100;
 
             sections.forEach(sectionId => {
